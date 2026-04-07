@@ -4,6 +4,10 @@ import { Stagehand } from "@browserbasehq/stagehand";
 async function main() {
   const stagehand = new Stagehand({
     env: "BROWSERBASE",
+    browserbaseSessionCreateParams: {
+      browserSettings: { advancedStealth: true },
+      proxies: true,
+    },
   });
 
   await stagehand.init();
